@@ -12,11 +12,12 @@
 /* Layout: editorial single-column flow on mobile; two-column splits (hero, offer, story) from 860-960px.
    Type: DM Serif Display for headings, DM Sans 400/500 for everything else. One size scale. */
 :root{
-  --burgundy:#440915;
+  --burgundy:#5A0E20;
+  --burgundy-hover:#71132B;--ink:#3E383E;--ink-2:#4A4348;--small-on-dark:#E3C7A8;--white:#FFFFFF;--input-border:#8A7A6D;
   --charcoal:#23201F;
   --cream:#F7F3EE;
   --taupe:#B39A8B;
-  --ivory:#F8F4EF;
+  --ivory:#F7F3EE;
   --serif:"DM Serif Display","Bodoni Moda",Didot,Georgia,"Times New Roman",serif;
   --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
 
@@ -57,7 +58,7 @@ h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-sub)}
 .wrap{max-width:70rem;margin:0 auto}
 .col{max-width:var(--measure)}
 .col p:last-child{margin-bottom:0}
-.on-cream{background:var(--cream);color:var(--charcoal)}
+.on-cream{background:var(--cream);color:var(--ink)}
 .on-charcoal{background:var(--charcoal);color:var(--ivory)}
 .on-burgundy{background:var(--burgundy);color:var(--ivory)}
 
@@ -71,11 +72,12 @@ h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-sub)}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 18px;font-family:var(--sans);font-size:var(--fs-btn);font-weight:500;letter-spacing:.02em;line-height:1.3;text-decoration:none;text-align:center;border:1px solid transparent;border-radius:2px;transition:background-color .3s ease,color .3s ease,border-color .3s ease;-webkit-tap-highlight-color:transparent}
-.btn:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+.btn:focus-visible{outline:2px solid var(--small-on-dark);outline-offset:3px}
+.on-cream .btn:focus-visible{outline-color:var(--burgundy)}
 .btn--burgundy{background:var(--burgundy);color:var(--ivory);border-color:var(--burgundy)}
 .btn--burgundy:hover{background:var(--charcoal);border-color:var(--charcoal)}
 .btn--ivory{background:var(--ivory);color:var(--charcoal);border-color:var(--ivory)}
-.btn--ivory:hover{background:transparent;color:var(--ivory)}
+.btn--ivory:hover{background:var(--small-on-dark);color:var(--charcoal);border-color:var(--small-on-dark)}
 .btn--ivory-on-burgundy{background:var(--ivory);color:var(--burgundy);border-color:var(--ivory)}
 .btn--ivory-on-burgundy:hover{background:transparent;color:var(--ivory)}
 .cta-row{margin-top:var(--gap-group)}
@@ -85,7 +87,7 @@ h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-sub)}
 /* Fixed navigation */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--charcoal);height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(var(--gutter),env(safe-area-inset-right,0px)) 0 max(var(--gutter),env(safe-area-inset-left,0px))}
 .nav__brand{font-size:1.375rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--ivory);text-decoration:none;white-space:nowrap}
-.nav__brand:focus-visible{outline:2px solid var(--taupe);outline-offset:4px}
+.nav__brand:focus-visible{outline:2px solid var(--small-on-dark);outline-offset:4px}
 .btn--nav{min-height:44px;padding:8px 16px;font-size:.8125rem;font-weight:500;letter-spacing:.12em;background:transparent;color:var(--ivory);border-color:rgba(248,244,239,.55);white-space:nowrap}
 .btn--nav:hover{background:var(--ivory);color:var(--charcoal);border-color:var(--ivory)}
 :target{scroll-margin-top:calc(var(--nav-h) + 8px)}
@@ -97,7 +99,7 @@ h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-sub)}
 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(35,32,31,.46) 0%,rgba(35,32,31,.44) 48%,rgba(35,32,31,.8) 76%,#23201F 96%)}
 .hero__inner{position:relative;z-index:1;padding:var(--top) max(var(--gutter),env(safe-area-inset-right,0px)) clamp(3.5rem,10vw,6rem) max(var(--gutter),env(safe-area-inset-left,0px))}
 .hero__title{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;text-shadow:0 2px 28px rgba(35,32,31,.4);color:var(--ivory);font-family:var(--sans);font-weight:400;font-size:inherit}
-.t-small{font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.16em;line-height:1.4;padding-top:12px}
+.t-small{font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.16em;line-height:1.4;padding-top:12px;color:var(--small-on-dark)}
 .t-small:first-child{padding-top:0}
 .t-big{font-family:var(--serif);font-weight:400;font-size:var(--fs-hero);line-height:1;letter-spacing:-.005em;text-wrap:balance;max-width:11ch}
 .hero__copy{margin:32px auto 0;max-width:34rem;text-align:center}
@@ -167,9 +169,10 @@ h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-sub)}
 @media (min-width:860px){.pillars{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
 
 .testimonials .h2{margin-bottom:var(--gap-group)}
-.slot{border:1px dashed var(--taupe);padding:clamp(1.25rem,4vw,2rem);margin:0 0 var(--gap-group);font-weight:500;max-width:44rem;color:var(--ivory)}
+.section.testimonials{background:#E4DAD0}
+.slot{border:1px dashed var(--small-on-dark);padding:clamp(1.25rem,4vw,2rem);margin:0 0 var(--gap-group);font-weight:500;max-width:44rem;color:var(--ivory)}
 .slot p{margin:0}
-.forex{color:var(--taupe);margin-bottom:var(--gap-sub)}
+.forex{color:var(--small-on-dark);margin-bottom:var(--gap-sub)}
 .quotes{display:grid;gap:var(--gap-group)}
 .quote p{margin:0;color:var(--ivory)}
 @media (min-width:960px){.quotes{grid-template-columns:repeat(3,1fr);gap:3rem}}
@@ -197,7 +200,7 @@ h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-sub)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 .portrait img{aspect-ratio:1/1;border-radius:50%;max-width:24rem;margin:0 auto;object-position:50% 40%}
-.hero__copy{margin-top:52px}.problem .group{display:flex;flex-direction:column;gap:8px}.problem .group>*{margin:0}.problem .group>p,.problem .thoughts>li{line-height:1.45}.problem .thoughts{display:flex;flex-direction:column;gap:8px;padding:0;list-style:none}.problem .thoughts>li{margin:0}.problem .group-h{margin-bottom:6px;line-height:1.2}.problem .group+.group{margin-top:28px}.problem .guess{margin-bottom:20px}.method .intro{display:flex;flex-direction:column;gap:8px}.method .intro>*,.method .intro .tight>*{margin:0}.method .intro .tight{display:flex;flex-direction:column;gap:8px;margin:0}.method .intro p{line-height:1.45}.method .h2{margin-bottom:20px}.method .pillars{gap:28px;margin:28px 0 0}.method .pillar p{line-height:1.45}.method .mhb{margin-top:28px;display:flex;flex-direction:column;gap:8px}.method .mhb p{margin:0;line-height:1.25}.work .inner{display:flex;flex-direction:column;gap:8px}.work .inner>*,.work .list>*,.work .col>*{margin:0}.work .list,.work .col{display:flex;flex-direction:column;gap:8px;margin:0}.work .inner p{line-height:1.45}.work .h2{margin-bottom:12px}.method .pillars{margin-top:28px}.method .pillar h3{text-transform:uppercase;font-family:var(--serif);font-weight:400;font-size:var(--fs-h3);line-height:1.25;color:var(--ivory);margin:0 0 8px}.problem .guess,.method .h2,.testimonials .h2,.offer .h2,.story .h2,.final .h2{margin-bottom:32px}.work .h2{margin-bottom:24px}.on-cream h2,.on-cream .group-h,.on-cream h3{color:#6E1228!important}.btn--burgundy{background:#6E1228!important;border-color:#6E1228!important}.hero__copy .hero__list{font-size:var(--fs-body);line-height:1.6;margin:32px 0 0}.hero__sub em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3em;line-height:1;color:var(--ivory);letter-spacing:.005em}.hero__copy .hero__sub{font-family:var(--sans);font-weight:400;font-size:var(--fs-body);line-height:1.6;margin:0}
+.hero__copy{margin-top:52px}.problem .group{display:flex;flex-direction:column;gap:8px}.problem .group>*{margin:0}.problem .group>p,.problem .thoughts>li{line-height:1.45}.problem .thoughts{display:flex;flex-direction:column;gap:8px;padding:0;list-style:none}.problem .thoughts>li{margin:0}.problem .group-h{margin-bottom:6px;line-height:1.2}.problem .group+.group{margin-top:28px}.problem .guess{margin-bottom:20px}.method .intro{display:flex;flex-direction:column;gap:8px}.method .intro>*,.method .intro .tight>*{margin:0}.method .intro .tight{display:flex;flex-direction:column;gap:8px;margin:0}.method .intro p{line-height:1.45}.method .h2{margin-bottom:20px}.method .pillars{gap:28px;margin:28px 0 0}.method .pillar p{line-height:1.45}.method .mhb{margin-top:28px;display:flex;flex-direction:column;gap:8px}.method .mhb p{margin:0;line-height:1.25}.work .inner{display:flex;flex-direction:column;gap:8px}.work .inner>*,.work .list>*,.work .col>*{margin:0}.work .list,.work .col{display:flex;flex-direction:column;gap:8px;margin:0}.work .inner p{line-height:1.45}.work .h2{margin-bottom:12px}.method .pillars{margin-top:28px}.method .pillar h3{text-transform:uppercase;font-family:var(--serif);font-weight:400;font-size:var(--fs-h3);line-height:1.25;color:var(--ivory);margin:0 0 8px}.problem .guess,.method .h2,.testimonials .h2,.offer .h2,.story .h2,.final .h2{margin-bottom:32px}.work .h2{margin-bottom:24px}.on-cream h2,.on-cream .group-h,.on-cream h3{color:#5A0E20!important}.btn--burgundy{background:#5A0E20!important;border-color:#5A0E20!important}.btn--burgundy:hover{background:#71132B!important;border-color:#71132B!important}.hero__copy .hero__list{font-size:var(--fs-body);line-height:1.6;margin:32px 0 0}.hero__sub em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3em;line-height:1;color:var(--ivory);letter-spacing:.005em}.hero__copy .hero__sub{font-family:var(--sans);font-weight:400;font-size:var(--fs-body);line-height:1.6;margin:0}
 /* tighter section spacing */
 .section,.work,.final{padding-top:clamp(2.25rem,5vw,4rem);padding-bottom:clamp(2.25rem,5vw,4rem)}
 .lede{padding-top:clamp(3rem,5vw,3.5rem);padding-bottom:clamp(3rem,5vw,3.5rem)}
@@ -206,7 +209,7 @@ h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-sub)}
 .social{display:flex;gap:8px;justify-content:center}
 .social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ivory);border-radius:50%;transition:color .3s ease,background-color .3s ease}
 .social a:hover{background:rgba(248,244,239,.12)}
-.social a:focus-visible{outline:2px solid var(--taupe);outline-offset:2px}
+.social a:focus-visible{outline:2px solid var(--small-on-dark);outline-offset:2px}
 .social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* client messages */
 .msgs{display:grid;gap:24px;margin:0 -8px}
@@ -238,11 +241,41 @@ blockquote{margin:0}
 .hero .cta-row .btn,.section .cta-row .btn{width:100%;max-width:22rem}
 .offer-close .cta-row{margin-top:0}
 .final .cta-row{margin-top:var(--gap-group)}
+
+/* 3 ways to work with me */
+.ways .h2{max-width:none;margin-bottom:16px}
+.ways-intro{max-width:36rem;margin:0}
+.ways-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:32px}
+.way{display:flex;flex-direction:column;background:var(--white);padding:32px 24px}
+.way h3{font-weight:400;font-size:clamp(1.5rem,1.3rem + .6vw,1.875rem);line-height:1.2;margin:0 0 8px}
+.way .way-what{font-weight:500;color:var(--burgundy);margin:0 0 16px}
+.way .way-for{margin:0 0 24px}
+.way .includes-label{margin:0 0 12px}
+.way .includes{display:block;margin:0 0 8px;padding:0;list-style:none}
+.way .includes li{font-size:1.0625rem;line-height:1.55;padding-left:24px;margin:0 0 12px;max-width:none}
+.way .includes li:last-child{margin-bottom:0}
+.way-close{margin-top:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.way .invest-label{margin:24px 0 8px;font-size:var(--fs-label);font-weight:500;letter-spacing:.16em;line-height:1.3;color:var(--burgundy)}
+.way .invest{margin:0 0 24px;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,1.8rem + .8vw,2.5rem);line-height:1.1;color:var(--burgundy);font-variant-numeric:lining-nums}
+.way .cta-row{width:100%;display:flex;justify-content:center}
+.way .cta-row .btn,.way .btn{width:100%;max-width:none}
+.ways-note{margin:32px 0 0;text-align:center;color:var(--ink-2)}
+.pay-note{margin:8px 0 0;font-size:.9375rem;color:var(--ink-2)}
+@media (min-width:960px){.ways-grid{grid-template-columns:repeat(2,1fr);gap:24px;align-items:stretch}.way{padding:40px 28px}}
+
+/* tan accent details (dark sections + footer icons) */
+.on-charcoal .h2 em,.on-burgundy .h2 em{color:var(--small-on-dark)}
+.foot .social a{color:var(--small-on-dark)}
+.ways .includes li::before{background:var(--small-on-dark)}
+
+/* offers panel */
+.section.ways{background:#EFE6DC}
+.way .way-result{margin:16px 0 8px}
 </style>
 </head>
 <body>
 <!-- SOCIAL LINKS: paste your full links between the quotes (email as mailto:you@example.com). Icons with an empty link do nothing. -->
-<script>window.FERN_SOCIAL = {email:"",instagram:"https://www.instagram.com/fernimpson",tiktok:"https://www.tiktok.com/@fernimpson",facebook:"https://www.facebook.com/share/1FsF3Y1EXT/",youtube:"https://www.youtube.com/@fernimpson"};</script>
+<script>window.FERN_SOCIAL = {email:"mailto:fern@fernimpson.com",instagram:"https://www.instagram.com/fernimpson",tiktok:"https://www.tiktok.com/@fernimpson",facebook:"https://www.facebook.com/share/1FsF3Y1EXT/",youtube:"https://www.youtube.com/@fernimpson"};</script>
 <!-- BOOKING LINK: paste your booking URL between the quotes. It is applied to the nav button and every booking button. -->
 <script>window.FERN_BOOKING_URL = "https://calendar.app.google/CAFQKzYxdLgJ6Akx8";</script>
 <nav class="nav" aria-label="Primary">
@@ -256,14 +289,14 @@ blockquote{margin:0}
   </div>
   <div class="hero__inner">
     <h1 class="hero__title">
-      <span class="t-small">WHERE</span>
-      <span class="t-big">2 YEARS OF PLANS</span>
-      <span class="t-small">START HAPPENING IN</span>
-      <span class="t-big">2 MONTHS</span>
+      <span class="t-small">WHAT IF</span>
+      <span class="t-big">YEARS OF PLANS</span>
+      <span class="t-small">COULD START HAPPENING</span>
+      <span class="t-big">TODAY?</span>
     </h1>
     <div class="hero__copy">
       <p class="hero__sub"><em>Private 1:1 coaching</em> is a powerful space where I help you build real confidence, stop overthinking and start turning your dreams into reality.</p>
-      <div class="cta-row"><a class="btn btn--ivory" data-cta href="#">BOOK MY FREE 30-MINUTE CALL</a></div>
+      <div class="cta-row"><a class="btn btn--ivory" data-cta href="#">BOOK MY FREE 20-MINUTE CALL</a></div>
       <p class="hero__list">Apply for that job. Ask for the promotion. Start the business. Start dating again. Improve your relationships. Set the boundary. Move countries. Post consistently on social media.</p>
     </div>
   </div>
@@ -322,7 +355,43 @@ blockquote{margin:0}
   </div>
 </section>
 
-<section class="section testimonials on-charcoal">
+<section class="section ways on-cream">
+  <div class="wrap">
+    <h2 class="h2">2 Ways to <em>Work With Me</em></h2>
+    <p class="ways-intro">Whether you need clarity on a specific challenge or ongoing support to make bigger changes in your life, choose the coaching experience that feels right for you.</p>
+    <div class="ways-grid">
+      <article class="way">
+        <h3>Get Moving</h3>
+        <p class="way-what">1 × 90-minute private coaching session</p>
+        <p class="way-for">Perfect if you’re facing a difficult decision, doubting yourself or putting off something you really want to do.</p>
+        <p class="includes-label">Together, we’ll:</p>
+        <ul class="includes"><li>Uncover the fears and beliefs keeping you stuck.</li><li>Get clear on what you really want and what’s stopping you.</li><li>Practise tools to manage overthinking, self-doubt and fear.</li><li>Create a clear action plan you can put into practice straight away.</li></ul>
+        <p class="way-result">Walk away with greater clarity, a fresh perspective and practical steps to move forward.</p>
+        <div class="way-close">
+          <p class="invest-label">YOUR INVESTMENT</p>
+          <p class="invest">$180</p>
+          <div class="cta-row"><a class="btn btn--burgundy" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3xZ_Ht3zWDvWnox1pqKgVk3pu3FQQ36vFNHdJfbJ8xG2wroPBVGeCuoROIgrp8kDAXyrjUHv9J" target="_blank" rel="noopener">BOOK YOUR SESSION</a></div>
+        </div>
+      </article>
+      <article class="way">
+        <h3>Get Results</h3>
+        <p class="way-what">4 private coaching sessions</p>
+        <p class="way-for">Perfect if you’re ready to make a meaningful change in your life, whether that’s changing careers, starting a business, improving your relationships, setting boundaries or finally pursuing a personal goal.</p>
+        <p class="includes-label">What’s included:</p>
+        <ul class="includes"><li>Personalised coaching focused on your specific goals.</li><li>Tools to change the beliefs, emotional patterns and habits that keep holding you back.</li><li>Tailored Mind, Heart &amp; Body exercises to build lasting self-trust.</li><li>Weekly action steps to turn your intentions into real progress.</li><li>Ongoing support and accountability between sessions to help you stay on track.</li></ul>
+        <p class="way-result">Build the confidence to make decisions, take consistent action and follow through on what matters to you.</p>
+        <div class="way-close">
+          <p class="invest-label">YOUR INVESTMENT</p>
+          <p class="invest">$640</p>
+          <p class="pay-note">Payment plans available</p>
+          <div class="cta-row"><a class="btn btn--burgundy" data-cta href="#">BOOK YOUR FREE CLARITY CALL</a></div>
+        </div>
+      </article>
+          </div>
+  </div>
+</section>
+
+<section class="section testimonials on-cream">
   <div class="wrap">
     <h2 class="h2">Real women. <em>Real changes.</em></h2>
     <div class="msgs">
@@ -333,26 +402,7 @@ blockquote{margin:0}
   </div>
 </section>
 
-<section class="section offer on-cream">
-  <div class="wrap">
-    <h2 class="h2">8 Weeks of <em>1:1 Coaching</em></h2>
-    <h3 class="sub">From Overthinking to Taking Action</h3>
-    <p class="tagline">Where 2 years of plans start happening in 2 months.</p>
-    <p class="intro">Over eight weeks, we’ll go deep into your mind, heart and body, identify what is actually keeping you stuck, and turn those insights into clear actions you can practise between sessions.</p>
-    <p class="includes-label">Here’s what’s included:</p>
-    <ul class="includes tight"><li>4 × 60-minute private coaching sessions focused on one important area of your life</li><li>A private client portal with practical exercises and challenges to help you turn insight into action</li><li>Weekly check-ins and accountability to help you follow through between sessions</li><li>A personalised confidence plan to help you keep backing yourself after the eight weeks</li></ul>
-    <div class="offer-close">
-      <p class="tag">Less talking yourself out of it.</p>
-      <p class="tag">More actually doing it.</p>
-      <p class="invest-label">YOUR INVESTMENT</p>
-      <p class="invest">A$2,977</p>
-      <p class="pay">Payment plans available</p>
-      <div class="cta-row"><a class="btn btn--burgundy" data-cta href="#">BOOK MY FREE 30-MINUTE CALL</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="section work on-charcoal">
+<section class="section work on-cream">
   <div class="wrap">
     <div class="inner">
       <h2 class="h2">You’ve done the work. So why are you <em>still stuck?</em></h2>
@@ -432,9 +482,9 @@ blockquote{margin:0}
       <p>Imagine looking back two months from now and knowing you finally started doing something about it.</p>
       <p>And you don’t have to figure it all out alone.</p>
       <p class="soft">Let’s talk about your next move.</p>
-      <p>In our free 30-minute Confidence Chat, we’ll explore what you’ve been putting off, what’s holding you back and whether my 8-week coaching is right for you.</p>
+      <p>In our free 20-minute Confidence Chat, we’ll explore what you’ve been putting off, what’s holding you back and whether my coaching is right for you.</p>
     </div>
-    <div class="cta-row"><a class="btn btn--ivory-on-burgundy" data-cta href="#">BOOK MY FREE 30-MINUTE CALL</a></div>
+    <div class="cta-row"><a class="btn btn--ivory-on-burgundy" data-cta href="#">BOOK MY FREE 20-MINUTE CALL</a></div>
   </div>
 </section>
 

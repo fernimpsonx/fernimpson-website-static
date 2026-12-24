@@ -11,7 +11,7 @@
 <style>
 /* Layout: same bands as the main page. Charcoal hero, burgundy question band, cream quiz card area, charcoal footer. Centred column. */
 :root{
-  --burgundy:#440915;--title:#6E1228;--charcoal:#23201F;--cream:#F7F3EE;--taupe:#B39A8B;--ivory:#F8F4EF;
+  --burgundy:#5A0E20;--burgundy-hover:#71132B;--ink:#3E383E;--ink-2:#4A4348;--small-on-dark:#E3C7A8;--eucalyptus:#2F5D5A;--white:#FFFFFF;--warm-track:#E4DAD0;--input-border:#8A7A6D;--title:#5A0E20;--charcoal:#23201F;--cream:#F7F3EE;--taupe:#B39A8B;--ivory:#F7F3EE;
   --serif:"DM Serif Display","Bodoni Moda",Didot,Georgia,"Times New Roman",serif;
   --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --fs-hero:clamp(2.25rem,1.7rem + 3.6vw,4rem);
@@ -30,17 +30,17 @@ h1,h2,.brand,.big{font-family:var(--serif);font-weight:400;margin:0;font-variant
 .brand{font-size:1.25rem;line-height:1;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory)}
 .band{padding:clamp(2.5rem,6vw,4.5rem) max(var(--gutter),env(safe-area-inset-right,0px)) clamp(2.5rem,6vw,4.5rem) max(var(--gutter),env(safe-area-inset-left,0px))}
 .col{max-width:34rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
-.on-charcoal{background:var(--charcoal);color:var(--ivory)}
+.on-charcoal{background:var(--cream);color:var(--charcoal)}
 .on-burgundy{background:var(--burgundy);color:var(--ivory)}
 .on-cream{background:var(--cream);color:var(--charcoal)}
 
 /* hero */
 .hero{padding-top:clamp(1.5rem,4vw,2.5rem)}
 .portrait{display:block;width:clamp(150px,44vw,184px);aspect-ratio:1/1;height:auto;border-radius:50%;object-fit:cover;margin-bottom:var(--gap-group)}
-.big{font-size:var(--fs-hero);line-height:1;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance;color:var(--ivory);margin-bottom:var(--gap-group)}
-h1{font-size:var(--fs-h3);line-height:1.25;color:var(--ivory);text-wrap:balance;margin-bottom:var(--gap-phrase)}
-.sub{color:var(--ivory);max-width:28rem;margin-bottom:var(--gap-group)}
-.label{font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.16em;line-height:1.4;text-wrap:balance}
+.big{font-size:var(--fs-hero);line-height:1;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance;color:var(--charcoal);margin-bottom:var(--gap-group)}
+h1{font-size:var(--fs-h3);line-height:1.25;color:var(--charcoal);text-wrap:balance;margin-bottom:var(--gap-phrase)}
+.sub{color:var(--ink);max-width:28rem;margin-bottom:var(--gap-group)}
+.label{font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.16em;line-height:1.4;text-wrap:balance;color:var(--burgundy)}
 
 /* burgundy band */
 h2{font-size:var(--fs-h2);line-height:1.18;color:var(--ivory);text-wrap:balance;margin-bottom:32px}
@@ -49,10 +49,10 @@ h2 em{font-style:italic}
 .copy+.copy{margin-top:var(--gap-phrase)}
 
 /* quiz */
-.qlabel{font-family:var(--sans);font-weight:500;font-size:var(--fs-label);letter-spacing:.16em;line-height:1.4;color:rgba(35,32,31,.75)}
-.progress{width:100%;max-width:16rem;height:2px;background:rgba(179,154,139,.5);margin:var(--gap-phrase) 0 var(--gap-group)}
-.frame{max-width:26rem;margin:0 0 var(--gap-group);font-size:1rem;line-height:1.5;color:rgba(35,32,31,.75);text-wrap:balance}
-.progress i{display:block;height:100%;width:calc(100%/12);background:var(--title);transition:width .3s ease}
+.qlabel{font-family:var(--sans);font-weight:500;font-size:var(--fs-label);letter-spacing:.16em;line-height:1.4;color:var(--ink-2)}
+.progress{width:100%;max-width:16rem;height:2px;background:var(--warm-track);margin:var(--gap-phrase) 0 var(--gap-group)}
+.frame{max-width:26rem;margin:0 0 var(--gap-group);font-size:1rem;line-height:1.5;color:var(--ink-2);text-wrap:balance}
+.progress i{display:block;height:100%;width:calc(100%/12);background:var(--eucalyptus);transition:width .3s ease}
 main[data-step="q"] .hero,main[data-step="q"] .on-burgundy{display:none}
 legend:focus{outline:none}
 form{width:100%}
@@ -61,39 +61,39 @@ legend{display:block;width:100%;padding:0;margin:0 0 var(--gap-group);font-famil
 .opts{display:flex;flex-direction:column;gap:10px;max-width:26rem;margin:0 auto}
 .opt{position:relative;display:block}
 .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opt span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1px solid rgba(179,154,139,.7);border-radius:999px;background:transparent;color:var(--charcoal);font-size:1rem;line-height:1.3;text-align:center;transition:background-color .2s,color .2s,border-color .2s}
-.opt:hover span{border-color:var(--title)}
-.opt input:checked+span{background:var(--title);border-color:var(--title);color:var(--ivory)}
+.opt span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1px solid var(--burgundy);border-radius:999px;background:var(--white);color:var(--charcoal);font-size:1rem;line-height:1.3;text-align:center;transition:background-color .2s,color .2s,border-color .2s}
+.opt:hover span{background:#FBF7F1;border-color:var(--burgundy);color:var(--charcoal)}
+.opt input:checked+span{background:var(--burgundy);border-color:var(--burgundy);color:var(--cream)}
 .opt input:focus-visible+span{outline:2px solid var(--title);outline-offset:3px}
 
 .foot{background:var(--charcoal);color:var(--ivory);display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px max(var(--gutter),env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(var(--gutter),env(safe-area-inset-left,0px))}
 .social{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ivory);border-radius:50%;transition:color .3s ease,background-color .3s ease}
 .social a:hover{background:rgba(248,244,239,.12)}
-.social a:focus-visible{outline:2px solid var(--taupe);outline-offset:2px}
+.social a:focus-visible{outline:2px solid var(--small-on-dark);outline-offset:2px}
 .social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .foot-name{font-family:var(--serif);font-size:1.0625rem;letter-spacing:.1em;line-height:1;margin:0}
 .back{display:block;margin:var(--gap-phrase) auto 0;padding:8px 12px;background:none;border:0;font:500 .9375rem/1 var(--sans);color:var(--title);cursor:pointer;letter-spacing:.02em}.back:hover{text-decoration:underline}.back:focus-visible{outline:2px solid var(--title);outline-offset:3px;border-radius:4px}.back[hidden]{display:none}
-.hint{text-wrap:balance;margin-top:var(--gap-group);text-align:center;font-size:.875rem;line-height:1.5;color:rgba(35,32,31,.7)}
+.hint{text-wrap:balance;margin-top:var(--gap-group);text-align:center;font-size:.875rem;line-height:1.5;color:var(--ink-2)}
 .gate{display:none}
 main[data-step="gate"] .hero,main[data-step="gate"] .on-burgundy,main[data-step="gate"] #quiz-card{display:none}
 main[data-step="gate"] .gate{display:block}
 .gate .portrait{margin-bottom:var(--gap-group)}
 .gate h1{font-family:var(--serif);font-weight:400;font-size:var(--fs-h2);line-height:1.15;color:var(--title);text-wrap:balance;margin:0 0 var(--gap-phrase)}
 .gate h1:focus{outline:none}
-.gate .lead{color:var(--charcoal);max-width:28rem}
+.gate .lead{color:var(--ink);max-width:28rem}
 .gate .lead+.lead{margin-top:var(--gap-phrase)}
 .gform{width:100%;max-width:26rem;margin-top:var(--gap-group);display:flex;flex-direction:column;gap:20px;text-align:left}
 .field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:var(--fs-label);font-weight:500;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:rgba(35,32,31,.7)}
-.field input{width:100%;min-height:48px;padding:10px 0;font:inherit;font-size:1.0625rem;color:var(--charcoal);background:transparent;border:0;border-bottom:1px solid var(--taupe);border-radius:0;appearance:none;-webkit-appearance:none}
+.field label{font-size:var(--fs-label);font-weight:500;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.field input{width:100%;min-height:48px;padding:10px 0;font:inherit;font-size:1.0625rem;color:var(--charcoal);background:transparent;border:0;border-bottom:1px solid var(--input-border);border-radius:0;appearance:none;-webkit-appearance:none}
 .field input:focus{outline:none;border-bottom-color:var(--title);box-shadow:0 1px 0 0 var(--title)}
 .field input:focus-visible{outline:2px solid var(--title);outline-offset:4px}
-.cta{display:block;width:100%;max-width:22rem;margin:var(--gap-group) auto 0;min-height:56px;padding:16px 24px;border:1px solid var(--title);border-radius:999px;background:var(--title);color:var(--ivory);font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.02em;line-height:1.2;cursor:pointer;transition:background-color .2s,border-color .2s}
-.cta:hover{background:var(--burgundy);border-color:var(--burgundy)}
+.cta{display:block;width:100%;max-width:22rem;margin:var(--gap-group) auto 0;min-height:56px;padding:16px 24px;border:1px solid var(--title);border-radius:999px;background:var(--burgundy);color:var(--cream);font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.02em;line-height:1.2;cursor:pointer;transition:background-color .2s,border-color .2s}
+.cta:hover{background:var(--burgundy-hover);border-color:var(--burgundy-hover)}
 .cta:focus-visible{outline:2px solid var(--title);outline-offset:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.cnote{text-wrap:balance;margin:-4px 0 0;text-align:center;font-size:.75rem;line-height:1.5;color:rgba(35,32,31,.55)}
+.cnote{text-wrap:balance;margin:-4px 0 0;text-align:center;font-size:.75rem;line-height:1.5;color:var(--ink-2)}
 .cnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .gerr{margin:0;font-size:.9375rem;line-height:1.5;font-weight:500;color:var(--title);text-align:center}
 .gerr[hidden]{display:none}
@@ -104,7 +104,7 @@ main[data-step="gate"] .gate{display:block}
 </head>
 <body>
 <!-- SOCIAL LINKS: paste your full links between the quotes (email as mailto:you@example.com). Icons with an empty link do nothing. -->
-<script>window.FERN_SOCIAL = {email:"",instagram:"https://www.instagram.com/fernimpson",tiktok:"https://www.tiktok.com/@fernimpson",facebook:"https://www.facebook.com/share/1FsF3Y1EXT/",youtube:"https://www.youtube.com/@fernimpson"};</script>
+<script>window.FERN_SOCIAL = {email:"mailto:fern@fernimpson.com",instagram:"https://www.instagram.com/fernimpson",tiktok:"https://www.tiktok.com/@fernimpson",facebook:"https://www.facebook.com/share/1FsF3Y1EXT/",youtube:"https://www.youtube.com/@fernimpson"};</script>
 <!-- RESULTS PAGES: paste the address of each results page between the quotes. Each person is sent to the one that matches their highest score. -->
 <script>window.FERN_RESULTS_URLS = {mind:"results-mind.html",heart:"results-heart.html",body:"results-body.html"};
 /* PRIVACY POLICY: paste the address of your privacy policy page between the quotes. */
@@ -161,7 +161,7 @@ window.FERN_PRIVACY_URL = "/privacy";</script>
         <input type="hidden" name="marketing-consent" value="Yes (notice shown)">
         <p class="gerr" id="gate-err" role="alert" hidden></p>
         <button class="cta" type="submit">Show Me My Results →</button>
-        <p class="cnote" id="consent-label">By clicking “Show My Results”, you agree to receive occasional confidence tips, coaching updates and offers from Fern by email. Unsubscribe anytime. <a data-privacy href="#" target="_blank" rel="noopener">Privacy Policy</a></p>
+        <p class="cnote" id="consent-label">Occasional confidence tips and offers from Fern. Unsubscribe anytime. <a data-privacy href="#" target="_blank" rel="noopener">Privacy Policy</a></p>
       </form>
     </div>
   </section>
@@ -173,13 +173,13 @@ var Q=[
 "When you think about going after something you want, how often does fear of what others might think hold you back?",
 "When you know the next step towards your goal, how often do you keep researching instead of getting started?",
 "When you’re about to speak up about something you want, how often does your chest feel tight?",
-"When you think about going for something you really want, how often does fear of failing stop you taking the first step?",
+"When you think about going after something you really want, how often do you feel overwhelmed by everything involved and end up putting it off?",
 "When making a change you want, how often do you ask others what to do before trusting your own judgement?",
 "When you’re about to take a step that matters to you, how often does your heart start racing?",
 "When you consider making more time for your own goals, how often do you feel guilty about putting yourself first?",
 "After speaking up about something that matters to you, how often do you replay the conversation and wonder if you said the wrong thing?",
-"When you're about to take a step towards something you really want, how often does your whole body tense up, making it hard to get started?",
-"When protecting time for your goal means saying no, how often do you agree anyway to avoid disappointing someone?",
+"When it’s time to take action towards something you really want, how often does your body freeze up, even though you want to do it?",
+"When you’re not making progress towards something you really want, how often does frustration make you feel like giving up?",
 "When you see an opportunity you want, how often do you tell yourself you’re not good enough to go for it?",
 "When you sit down to work on something important to you, how often do you notice yourself holding your breath?"
 ];
@@ -221,7 +221,7 @@ function gShow(m){gerr.textContent=m;gerr.hidden=false;}
 function saveLead(fd){
   if(window.FERN_SKIP_SAVE){return Promise.resolve();}
   var ctl=('AbortController' in window)?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},15000);
-  return fetch('/__forms.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString(),signal:ctl?ctl.signal:undefined})
+  return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString(),signal:ctl?ctl.signal:undefined})
     .then(function(r){clearTimeout(t);if(!r.ok){throw new Error('save failed');}},function(e){clearTimeout(t);throw e;});
 }
 gform.addEventListener('submit',function(e){

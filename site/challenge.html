@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --burgundy:#440915;--title:#6E1228;--charcoal:#23201F;--cream:#F7F3EE;--taupe:#B39A8B;--ivory:#F8F4EF;
+  --burgundy:#5A0E20;--burgundy-hover:#71132B;--ink:#3E383E;--ink-2:#4A4348;--small-on-dark:#E3C7A8;--eucalyptus:#2F5D5A;--white:#FFFFFF;--warm-track:#E4DAD0;--input-border:#8A7A6D;--title:#5A0E20;--charcoal:#23201F;--cream:#F7F3EE;--taupe:#B39A8B;--ivory:#F7F3EE;
   --serif:"DM Serif Display","Bodoni Moda",Didot,Georgia,"Times New Roman",serif;
   --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --fs-hero:clamp(2.25rem,1.7rem + 3.6vw,4rem);
@@ -32,19 +32,20 @@ h1,h2,h3,.brand,.big{font-family:var(--serif);font-weight:400;margin:0;font-vari
 .col{max-width:34rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
 .on-charcoal{background:var(--charcoal);color:var(--ivory)}
 .on-burgundy{background:var(--burgundy);color:var(--ivory)}
-.on-cream{background:var(--cream);color:var(--charcoal)}
+.on-cream{background:var(--cream);color:var(--ink)}
+.hero.on-charcoal{background:var(--cream);color:var(--charcoal)}
 .hero{padding-top:clamp(1.5rem,4vw,2.5rem)}
 .portrait{display:block;width:clamp(150px,44vw,184px);aspect-ratio:1/1;height:auto;border-radius:50%;object-fit:cover;margin-bottom:var(--gap-group)}
-.big{font-size:var(--fs-hero);line-height:1;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance;color:var(--ivory);margin-bottom:var(--gap-group)}
-.lead{font-size:var(--fs-h3);line-height:1.3;font-family:var(--serif);color:var(--ivory);text-wrap:balance;max-width:28rem;margin-bottom:var(--gap-group)}
-.label{font-family:var(--sans);font-weight:500;font-size:1rem;letter-spacing:.06em;line-height:1.5;text-wrap:balance;color:var(--taupe);margin-bottom:var(--gap-group)}
+.big{font-size:var(--fs-hero);line-height:1;letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance;color:var(--charcoal);margin-bottom:var(--gap-group)}
+.lead{font-size:var(--fs-h3);line-height:1.3;font-family:var(--serif);color:var(--ink);text-wrap:balance;max-width:28rem;margin-bottom:var(--gap-group)}
+.label{font-family:var(--sans);font-weight:500;font-size:1rem;letter-spacing:.06em;line-height:1.5;text-wrap:balance;color:var(--burgundy);margin-bottom:var(--gap-group)}
 h2{font-size:var(--fs-h2);line-height:1.18;text-wrap:balance;margin-bottom:var(--gap-group)}
 h2 em{font-style:italic}
 .on-charcoal h2,.on-burgundy h2{color:var(--ivory)}
 .on-cream h2{color:var(--title)}
 .copy{max-width:30rem}
 .copy+.copy{margin-top:var(--gap-phrase)}
-.on-cream .copy{color:var(--charcoal)}
+.on-cream .copy{color:var(--ink)}
 .strong{font-family:var(--serif);font-size:var(--fs-h3);line-height:1.3;text-wrap:balance}
 .on-cream .strong{color:var(--title)}
 .copy+.strong,.strong+.copy,.strong+.strong{margin-top:var(--gap-phrase)}
@@ -52,26 +53,27 @@ h2 em{font-style:italic}
 .cta{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:22rem;min-height:56px;padding:16px 24px;border-radius:999px;font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.08em;line-height:1.2;text-decoration:none;text-transform:uppercase;transition:background-color .2s,color .2s,border-color .2s}
 .on-charcoal .cta,.on-burgundy .cta{background:var(--ivory);color:var(--burgundy);border:1px solid var(--ivory)}
 .on-charcoal .cta:hover,.on-burgundy .cta:hover{background:transparent;color:var(--ivory)}
-.on-cream .cta{background:var(--title);color:var(--ivory);border:1px solid var(--title)}
-.on-cream .cta:hover{background:var(--burgundy);border-color:var(--burgundy)}
-.cta:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+.on-cream .cta,.hero.on-charcoal .cta{background:var(--burgundy);color:var(--cream);border:1px solid var(--burgundy)}
+.on-cream .cta:hover,.hero.on-charcoal .cta:hover{background:var(--burgundy-hover);color:var(--cream);border-color:var(--burgundy-hover)}
+.cta:focus-visible{outline:2px solid var(--small-on-dark);outline-offset:3px}
+.on-cream .cta:focus-visible,.hero.on-charcoal .cta:focus-visible{outline-color:var(--burgundy)}
 .cards{display:flex;flex-direction:column;gap:var(--gap-phrase);width:100%;margin:0 0 var(--gap-group);padding:0;list-style:none}
 .card{background:var(--burgundy);color:var(--ivory);border-radius:20px;padding:24px;text-align:center}
 .on-cream .card{background:var(--burgundy)}
-.card .k{display:block;font-weight:500;font-size:.8125rem;letter-spacing:.16em;line-height:1.4;color:var(--taupe);margin-bottom:var(--gap-tight)}
-.card .k{font-family:var(--serif);font-weight:400;font-size:1.0625rem;letter-spacing:.18em;color:#D3C3B8}
+.card .k{display:block;font-weight:500;font-size:.8125rem;letter-spacing:.16em;line-height:1.4;color:var(--small-on-dark);margin-bottom:var(--gap-tight)}
+.card .k{font-family:var(--serif);font-weight:400;font-size:1.0625rem;letter-spacing:.18em;color:var(--small-on-dark)}
 .card h3{font-size:var(--fs-h3);line-height:1.25;margin-bottom:var(--gap-tight);color:var(--ivory)}
 .card p{font-size:1rem;line-height:1.55;color:rgba(248,244,239,.9)}
 .card .bonus{margin-top:var(--gap-phrase)}
 .checks{list-style:none;margin:0 0 var(--gap-group);padding:0;text-align:left;display:flex;flex-direction:column;gap:var(--gap-phrase);max-width:30rem;width:100%}
 .checks li{position:relative;padding-left:28px}
-.checks li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--taupe)}
+.checks li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--small-on-dark)}
 .price{display:flex;flex-direction:column;align-items:center;gap:var(--gap-tight);margin:var(--gap-group) 0}
 .price .now{font-family:var(--serif);font-size:clamp(2rem,1.6rem + 1.6vw,2.75rem);line-height:1.1;color:var(--ivory)}
 .price .was{font-size:1rem;color:rgba(248,244,239,.75)}
-.price .pname{font-family:var(--serif);font-size:var(--fs-h3);color:var(--taupe);margin-bottom:var(--gap-tight)}
+.price .pname{font-family:var(--serif);font-size:var(--fs-h3);color:var(--small-on-dark);margin-bottom:var(--gap-tight)}
 .price .promise{font-size:.9375rem;line-height:1.5;color:rgba(248,244,239,.75);max-width:22rem;text-wrap:balance}
-.on-cream .price .promise{color:rgba(35,32,31,.7)}
+.on-cream .price .promise{color:var(--ink-2)}
 .price .future{line-height:1.5;font-size:.9375rem;color:rgba(248,244,239,.75);margin-top:var(--gap-phrase)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -91,14 +93,14 @@ html{scroll-behavior:smooth}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .wdone{font-family:var(--serif);font-size:var(--fs-h3);line-height:1.35;text-wrap:balance;color:var(--ivory)}
 .wdone:focus{outline:none}
-.on-cream .price .pname{color:rgba(35,32,31,.75)}
+.on-cream .price .pname{color:var(--ink-2)}
 .on-cream .price .now{color:var(--title)}
-.on-cream .price .future,.on-cream .price .was{color:rgba(35,32,31,.7)}
-.on-cream .wform label{color:rgba(35,32,31,.7)}
-.on-cream .wform input:not([type=hidden]){color:var(--charcoal);border-bottom-color:var(--taupe)}
+.on-cream .price .future,.on-cream .price .was{color:var(--ink-2)}
+.on-cream .wform label{color:var(--ink-2)}
+.on-cream .wform input:not([type=hidden]){color:var(--charcoal);background:var(--white);border-bottom-color:var(--input-border)}
 .on-cream .wform input:focus{border-bottom-color:var(--title);box-shadow:0 1px 0 0 var(--title)}
 .on-cream .wform input[aria-invalid=true]{border-bottom-color:var(--title);box-shadow:0 1px 0 0 var(--title)}
-.on-cream .wnote{color:rgba(35,32,31,.6)}
+.on-cream .wnote{color:var(--ink-2)}
 .on-cream .werr{color:var(--title)}
 .on-cream .wdone{color:var(--title)}
 .on-cream .strong{color:var(--title)}
@@ -107,7 +109,7 @@ html{scroll-behavior:smooth}
 .social{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ivory);border-radius:50%;transition:color .3s ease,background-color .3s ease}
 .social a:hover{background:rgba(248,244,239,.12)}
-.social a:focus-visible{outline:2px solid var(--taupe);outline-offset:2px}
+.social a:focus-visible{outline:2px solid var(--small-on-dark);outline-offset:2px}
 .social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .foot-name{font-family:var(--serif);font-size:1.0625rem;letter-spacing:.1em;line-height:1;margin:0}
 @media (prefers-reduced-motion:reduce){.cta{transition:none}}
@@ -184,9 +186,9 @@ html{scroll-behavior:smooth}
       <h2>Ready to Stop Waiting and <em>Start DOING?</em></h2>
       <div class="price">
         <p class="pname">7-Day Confidence Challenge</p>
-        <p class="now">A$47 Launch Price</p>
+        <p class="now">$47 Launch Price</p>
         <p class="promise" id="w-promise">Join the waitlist and I’ll email you when the challenge opens. Unsubscribe anytime.</p>
-        <p class="future">After launch, the price goes up to<br>A$69 Regular Price</p>
+        <p class="future">After launch, the price goes up to<br>$69 Regular Price</p>
       </div>
       <form class="wform" id="join" name="confidence-challenge-waitlist" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <input type="hidden" name="form-name" value="confidence-challenge-waitlist">
@@ -204,7 +206,7 @@ html{scroll-behavior:smooth}
   </section>
 </main>
 <footer class="foot"><nav class="social" aria-label="Social media"><a href="#" data-social="email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></a><a href="#" data-social="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="#" data-social="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16.6 3c.3 2.4 1.7 4 4.1 4.2v3.2c-1.5 0-2.9-.5-4.1-1.3v6.1a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.3a2.6 2.6 0 1 0 1.7 2.4V3h3.2z"/></svg></a><a href="#" data-social="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a><a href="#" data-social="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path fill="currentColor" stroke="none" d="M10.2 9.3v5.4l4.6-2.7z"/></svg></a></nav><p class="foot-name">FERN IMPSON</p></footer>
-<script>window.FERN_SOCIAL = {email:"",instagram:"https://www.instagram.com/fernimpson",tiktok:"https://www.tiktok.com/@fernimpson",facebook:"https://www.facebook.com/share/1FsF3Y1EXT/",youtube:"https://www.youtube.com/@fernimpson"};
+<script>window.FERN_SOCIAL = {email:"mailto:fern@fernimpson.com",instagram:"https://www.instagram.com/fernimpson",tiktok:"https://www.tiktok.com/@fernimpson",facebook:"https://www.facebook.com/share/1FsF3Y1EXT/",youtube:"https://www.youtube.com/@fernimpson"};
 /* PRIVACY POLICY: address of your privacy policy page. */
 window.FERN_PRIVACY_URL = "/privacy";</script>
 <script>
@@ -217,7 +219,7 @@ function show(m){err.textContent=m;err.hidden=false;}
 function save(fd){
   if(window.FERN_SKIP_SAVE){return Promise.resolve();}
   var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort();},15000);
-  return fetch('/__forms.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString(),signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('save failed');}).catch(function(e){clearTimeout(t);throw e;});
+  return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString(),signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('save failed');}).catch(function(e){clearTimeout(t);throw e;});
 }
 form.addEventListener('submit',function(e){
   e.preventDefault();err.hidden=true;
